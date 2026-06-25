@@ -1,0 +1,369 @@
+<!-- Maker agent assumption: spec left exact slot times/exercise content unspecified -> generated plausible placeholder content consistent with the brief. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beacon Health — Ready Check</title>
+<style>
+  :root{
+    --moss:#2F6F62;
+    --moss-dark:#234F45;
+    --sand:#F6F1E7;
+    --sand-deep:#EDE4D2;
+    --ink:#23302B;
+    --coral:#D9794F;
+    --coral-dark:#B85F38;
+    --line:#D8CFBC;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .card{
+    background:var(--white);
+    border-radius:22px;
+    max-width:480px;
+    width:100%;
+    padding:40px 36px 32px;
+    box-shadow:0 18px 50px -20px rgba(35,48,43,0.35);
+    border:1px solid var(--line);
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+  .brand-mark{
+    width:30px;height:30px;border-radius:9px;
+    background:var(--moss);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .brand-mark svg{width:16px;height:16px;}
+  .brand-name{font-weight:600;font-size:15px;letter-spacing:0.2px;color:var(--moss-dark);}
+
+  h1{
+    font-size:26px;
+    line-height:1.25;
+    margin:0 0 8px;
+    letter-spacing:-0.3px;
+  }
+  .sub{
+    color:#5C6A63;
+    font-size:15px;
+    margin:0 0 28px;
+  }
+
+  .step{display:none;}
+  .step.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+  label.field-label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--moss-dark);
+    margin-bottom:10px;
+    letter-spacing:0.2px;
+  }
+
+  .slider-row{margin-bottom:26px;}
+  input[type="range"]{
+    width:100%;
+    accent-color:var(--moss);
+    height:6px;
+  }
+  .slider-labels{
+    display:flex;justify-content:space-between;
+    font-size:12px;color:#7C8A82;margin-top:6px;
+  }
+
+  textarea{
+    width:100%;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14px;
+    font-family:inherit;
+    resize:none;
+    height:64px;
+    margin-bottom:26px;
+    background:var(--sand);
+    color:var(--ink);
+  }
+  textarea:focus{outline:2px solid var(--moss);outline-offset:1px;}
+
+  .choice{
+    display:flex;flex-direction:column;gap:10px;margin-bottom:30px;
+  }
+  .choice button{
+    text-align:left;
+    border:1px solid var(--line);
+    background:var(--white);
+    border-radius:12px;
+    padding:14px 16px;
+    font-size:14.5px;
+    font-family:inherit;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .choice button:hover{border-color:var(--moss);background:var(--sand);}
+  .choice button:focus-visible{outline:2px solid var(--moss);outline-offset:2px;}
+  .choice button.selected{
+    border-color:var(--moss);
+    background:#EAF2EE;
+  }
+
+  .primary-btn{
+    width:100%;
+    background:var(--coral);
+    color:var(--white);
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    font-size:15px;
+    font-weight:600;
+    font-family:inherit;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .primary-btn:hover{background:var(--coral-dark);}
+  .primary-btn:disabled{background:#E3C9B9;cursor:not-allowed;}
+  .ghost-btn{
+    width:100%;
+    background:none;
+    border:none;
+    color:#7C8A82;
+    font-size:13px;
+    font-family:inherit;
+    padding:14px 0 0;
+    cursor:pointer;
+    text-align:center;
+  }
+
+  .result-icon{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--sand-deep);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+
+  .slot-card{
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .slot-card .who{font-weight:600;font-size:14px;}
+  .slot-card .when{font-size:13px;color:#7C8A82;margin-top:2px;}
+  .slot-card button{
+    border:1px solid var(--moss);
+    color:var(--moss-dark);
+    background:none;
+    border-radius:8px;
+    padding:7px 14px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .slot-card button:hover{background:var(--moss);color:var(--white);}
+
+  .exercise-box{
+    background:var(--sand);
+    border-radius:14px;
+    padding:18px;
+    margin-bottom:22px;
+  }
+  .exercise-box .tag{
+    font-size:11px;font-weight:700;letter-spacing:0.6px;
+    color:var(--moss-dark);text-transform:uppercase;margin-bottom:8px;
+  }
+  .exercise-box p{margin:0;font-size:14px;line-height:1.5;color:var(--ink);}
+
+  .footnote{
+    font-size:12.5px;color:#8A968F;margin-top:18px;line-height:1.5;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <div class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 21s-8-4.8-8-11.2C4 6.2 6.5 4 9.4 4c1.4 0 2.7.6 3.6 1.7C13.9 4.6 15.2 4 16.6 4 19.5 4 22 6.2 22 9.8 22 16.2 12 21 12 21z" fill="white"/>
+      </svg>
+    </div>
+    <span class="brand-name">Beacon Health</span>
+  </div>
+
+  <!-- STEP 1: Ready Check -->
+  <div class="step active" id="step1">
+    <h1>How are you doing right now?</h1>
+    <p class="sub">Two minutes. No booking required yet.</p>
+
+    <div class="slider-row">
+      <label class="field-label" for="mood">Right now, I'd say I feel...</label>
+      <input type="range" id="mood" min="1" max="5" value="3">
+      <div class="slider-labels">
+        <span>Struggling</span><span>Okay</span><span>Good</span>
+      </div>
+    </div>
+
+    <label class="field-label" for="note">What's on your mind? (optional)</label>
+    <textarea id="note" placeholder="A line or two is plenty..."></textarea>
+
+    <label class="field-label">What would help most right now?</label>
+    <div class="choice" id="choiceGroup">
+      <button data-choice="exercise" type="button">A quick exercise I can try myself</button>
+      <button data-choice="talk" type="button">I'd like to talk to someone now</button>
+      <button data-choice="notready" type="button">I'm not ready for either right now</button>
+    </div>
+
+    <button class="primary-btn" id="submitBtn" disabled>Continue</button>
+  </div>
+
+  <!-- STEP 2A: Ready branch -> matched slots -->
+  <div class="step" id="stepReady">
+    <div class="result-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6F62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>Two people who can see you soon</h1>
+    <p class="sub" id="readySub">Matched to what you shared — this is a 25-minute first conversation, not a programme.</p>
+
+    <div id="slotList">
+      <div class="slot-card" data-fit="anxious">
+        <div>
+          <div class="who">Aoife M. · Anxiety &amp; stress</div>
+          <div class="when">Today, 6:30 PM</div>
+        </div>
+        <button type="button" onclick="confirmBooking(this)">Choose</button>
+      </div>
+      <div class="slot-card" data-fit="general">
+        <div>
+          <div class="who">Sam K. · General wellbeing</div>
+          <div class="when">Tomorrow, 11:00 AM</div>
+        </div>
+        <button type="button" onclick="confirmBooking(this)">Choose</button>
+      </div>
+    </div>
+
+    <p class="footnote" id="readyFootnote">Prefer a different time or therapist? You can change this anytime, no penalty.</p>
+  </div>
+
+  <!-- STEP 2B: Not ready branch -> exercise + 48h follow-up -->
+  <div class="step" id="stepNotReady">
+    <div class="result-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 6v6l4 2" stroke="#2F6F62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#2F6F62" stroke-width="2"/></svg>
+    </div>
+    <h1 id="nrHeadline">That's okay — here's something for now</h1>
+    <p class="sub" id="nrSub">No booking, no pressure. We'll check back in 48 hours.</p>
+
+    <div class="exercise-box">
+      <div class="tag">2-minute exercise</div>
+      <p>Notice five things you can see, four you can hear, and three you can feel against your skin right now. This grounding exercise won't fix everything — but it can take the edge off in the next two minutes.</p>
+    </div>
+
+    <button class="primary-btn" onclick="restart()">Done — back to start</button>
+    <p class="footnote">We'll send one gentle check-in in 48 hours. Reply "ready" anytime to see available times sooner.</p>
+  </div>
+
+  <!-- STEP 3: Confirmation -->
+  <div class="step" id="stepConfirm">
+    <div class="result-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2F6F62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>You're booked</h1>
+    <p class="sub" id="confirmDetail"></p>
+    <p class="footnote">This is a 25-minute first conversation, not a programme. You can reschedule or switch any time before it starts.</p>
+    <button class="primary-btn" style="margin-top:18px;" onclick="restart()">Back to start</button>
+  </div>
+
+</div>
+
+<script>
+  let selectedChoice = null;
+  const buttons = document.querySelectorAll('#choiceGroup button');
+  const submitBtn = document.getElementById('submitBtn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedChoice = btn.dataset.choice;
+      submitBtn.disabled = false;
+    });
+  });
+
+  function showStep(id){
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  submitBtn.addEventListener('click', () => {
+    const moodVal = parseInt(document.getElementById('mood').value, 10);
+    if (selectedChoice === 'talk') {
+      applyMoodMatch(moodVal);
+      showStep('stepReady');
+    } else {
+      const headline = document.getElementById('nrHeadline');
+      const sub = document.getElementById('nrSub');
+      if (selectedChoice === 'exercise') {
+        headline.textContent = "Here's a quick exercise to try";
+        sub.textContent = "No booking, no pressure. We'll check back in 48 hours.";
+      } else {
+        headline.textContent = "That's okay — no pressure at all";
+        sub.textContent = "We'll check back gently in 48 hours. Nothing else needed now.";
+      }
+      showStep('stepNotReady');
+    }
+  });
+
+  function applyMoodMatch(mood){
+    const list = document.getElementById('slotList');
+    const anxious = list.querySelector('[data-fit="anxious"]');
+    const general = list.querySelector('[data-fit="general"]');
+    const sub = document.getElementById('readySub');
+    if (mood <= 2) {
+      list.insertBefore(anxious, general);
+      sub.textContent = "You told us you're struggling right now, so we've put our soonest anxiety & stress specialist first.";
+    } else {
+      list.insertBefore(general, anxious);
+      sub.textContent = "Matched to what you shared — this is a 25-minute first conversation, not a programme.";
+    }
+  }
+
+  function confirmBooking(btn){
+    const who = btn.closest('.slot-card').querySelector('.who').textContent;
+    const when = btn.closest('.slot-card').querySelector('.when').textContent;
+    document.getElementById('confirmDetail').textContent = who + ' — ' + when;
+    showStep('stepConfirm');
+  }
+
+  function restart(){
+    selectedChoice = null;
+    buttons.forEach(b => b.classList.remove('selected'));
+    submitBtn.disabled = true;
+    document.getElementById('mood').value = 3;
+    document.getElementById('note').value = '';
+    showStep('step1');
+  }
+</script>
+
+</body>
+</html>
